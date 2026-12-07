@@ -1,6 +1,6 @@
 # UC-04: Supporter Review and Reply (Check With Me app)
 
-UC-[CHECK]: Supporter Review and Reply (Check With Me app)
+UC: Supporter Review and Reply (Check With Me app)
 Actor: Chosen trusted supporter
 Goal: Review only the summary the user approved and reply in the same support case
 Preconditions: The user has selected this supporter, reviewed the sharing preview, confirmed consent, and sent a help request
@@ -23,32 +23,5 @@ Preconditions: The user has selected this supporter, reviewed the sharing previe
 7a. The user sends a simple message such as "Thank you" → supporter can reply naturally in the same conversation
 
 **Postcondition:** The supporter's reply is saved in the same support case and is visible only to the user and the chosen supporter
-
----
-## How to turn this into a Figma AI prompt (AI drafts, you decide)
-
-One screen = one prompt (a screen can cover more than one main-flow step).
-
-**Helper prompt A (find gaps).** Paste with the use case above:
-
-> Here is my use case in Markdown. Map it to SCUBA (Screen, Constraints, User,
-> Business, Aesthetic). List what is already covered and what is missing, as
-> questions for me to answer. Do not invent any details.
-
-Answer the gaps yourself, using your brief and research.
-
-**Helper prompt B (draft the Figma prompt).** Paste with your use case and gap answers:
-
-> Using my use case and my gap answers below, write one Figma AI prompt for the
-> [screen] screen using this template. Use only my details. Mark anything you
-> assumed with [CHECK].
->
-> Create a [fidelity] [device] wireframe of the [screen name] for [product name], a [product type] by [company].
-> The target user is [persona: age, context, goals, pain points].
-> The business [background, brand values, goal].
-> The screen must include [components, top to bottom], and a [error/empty state from the alternative flow].
-> Constraints: [accessibility, platform, layout rules].
-> Style: [grayscale, placeholder images, label tone].
-
 Review the draft: resolve every [CHECK], replace anything the AI invented, then
 paste the approved prompt into the Figma Agents panel.
