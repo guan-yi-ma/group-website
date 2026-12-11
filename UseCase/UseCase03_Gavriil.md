@@ -43,6 +43,26 @@ One screen = one prompt (a screen can cover more than one main-flow step).
 > Business, Aesthetic). List what is already covered and what is missing, as
 > questions for me to answer. Do not invent any details.
 
+1. Privacy and Consent
+What exact information should the user be able to review and approve before sending the help request?
+Ans: User should be able to review suspicious message, warning signs, the help request summary and selected trusted supporter before sending. The system must obtain the user's consent before sharing any sensitive data.
+
+2. Trusted Supporter Selection
+Should users be able to change their selected trusted supporter if they accidentally choose the wrong person?
+Ans: Yes. Users should be able to return to previous page to reselect a different trusted supporter before sending the request. This helps to prevent information being shared to the wrong supporter.
+
+3. Editing and Cancellation
+Should users be allowed to return to previous screens to edit their summary or cancel their request before sending?
+Ans:Yes, user's should be allowed to return to previous page to review or edit any information. They should also be able to cancel any request they want before sharing to prevent any accidental sharing.
+
+4. Accessibility
+What accessibility features should the interface include to support PWIDs? For example, simple English, large buttons, clear icons and step-by-step instructions.
+Ans: The interface should use simple English, large buttons, clear icons with text labels and step-by-step guide. A consistent layout and readable text should also be provided to make navigation easier for PWIDs user.
+
+5. Error Handling
+If the help request fails to send, should the system display an error message and allow the user to retry?
+Ans: Yes. The system should display a clear and simple error message explaining why the request was not sent. Users should be given an option to retry sending their request again without having the trouble to re-enter their information.
+
 Answer the gaps yourself, using your brief and research.
 
 **Helper prompt B (draft the Figma prompt).** Paste with your use case and gap answers:
@@ -60,3 +80,35 @@ Answer the gaps yourself, using your brief and research.
 
 Review the draft: resolve every [CHECK], replace anything the AI invented, then
 paste the approved prompt into the Figma Agents panel.
+
+Create a **low-fidelity mobile phone wireframe** of the "Review Your Request" screen for **ScamBuddy**, a mobile application that helps Persons with Intellectual Disabilities (PWIDs) seek assistance when encountering suspicious messages.
+
+The target user is a **Person with Intellectual Disability (PWID)** who needs help from a trusted supporter when encountering suspicious messages. User's goal is to review the information being shared and give consent before sending a help request. The user may need simple instructions and an easy-to-understand interface.
+
+The goal is to help PWIDs seek assistance from trusted supporters while maintaining control over their personal information.
+
+The screen must include the following components from top to bottom:
+1. Page heading: "Please check your request".
+2. Selected trusted supporter's profile picture and name.
+3. A message card displaying the user's written summary.
+4. An explanation stating: "This is the information your trusted supporter will receive."
+5. An "Edit Request" button.
+6. A "Change Supporter" option.
+7. A large "Continue" button to proceed to the consent screen.
+
+Include an appropriate empty state if no trusted supporter has been selected, informing the user to select a trusted supporter before continuing.
+
+Constraints:
+- Use simple English and short instructions.
+- Use large, readable text and buttons.
+- Use clear icons with text labels.
+- Allow users to return to previous screens to edit their information.
+- Clearly separate the supporter details from the message summary.
+- Ensure users can review the exact information before proceeding to consent.
+- Design for a mobile phone interface.
+
+Style:
+- Low-fidelity grayscale wireframe.
+- Use placeholder profile pictures.
+- Use clear, friendly and reassuring labels.
+- Keep the layout simple, uncluttered and accessible for PWIDs.
