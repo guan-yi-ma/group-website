@@ -2,8 +2,6 @@
 
 **Feature:** Trusted Supporter Management. Users can add, view, edit, and remove connections in their own Trusted Supporters list.
 
-**Handoff to [UC-03: Help Request and Consent](UseCase03_Gavriil.md):** UC-02 provides the list of linked supporters. UC-03 uses that list when the user chooses a recipient for a specific request and handles drafting, previewing, and sending the request with consent.
-
 **Actor:** A person with intellectual disability who uses Check With Me.
 **Goal:** Add someone the user already trusts to their Trusted Supporters list so the person is available for future help requests.
 **Preconditions:** The user is signed in to Check With Me. The supporter has created their own Check With Me account and given the user their username.
