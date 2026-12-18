@@ -1,5 +1,7 @@
 # UC-04: Supporter Review and Reply (Check With Me app)
 
+**Feature Owner:** Kayne
+
 UC: Supporter Review and Reply (Check With Me app)
 Actor: Chosen trusted supporter
 Goal: Review only the summary the user approved and reply in the same support case

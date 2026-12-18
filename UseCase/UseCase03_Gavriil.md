@@ -1,4 +1,6 @@
-# UC-03: Help Request and Consent (Check with Me(ScamBuddy)app)
+# UC-03: Help Request and Consent (Check with Me)
+
+**Feature Owner:** Gavriil
 
 **Actor:** Person with intellectual disability (PWID)
 **Supporting Actor:** Trusted Supporter
@@ -81,7 +83,7 @@ Answer the gaps yourself, using your brief and research.
 Review the draft: resolve every [CHECK], replace anything the AI invented, then
 paste the approved prompt into the Figma Agents panel.
 
-Using my updated Use Case 03 and the additional features below, create a connected low-fidelity mobile wireframe flow for ScamBuddy.
+Using my updated Use Case 03 and the additional features below, create a connected low-fidelity mobile wireframe flow for Check With Me.
 
 Create a low-fidelity mobile phone wireframe for the updated Help Request and Consent feature in Check With Me, a mobile application designed to help Persons with Intellectual Disabilities (PWIDs) seek assistance when encountering suspicious messages.
 
@@ -107,7 +109,7 @@ The user may need simple instructions, clear navigation and an easy-to-understan
 
 2. Business Background and Goals
 
-ScamBuddy aims to protect PWIDs from AI-enabled scams, phishing and online impersonation while maintaining their privacy, independence and personal control.
+Check With Me aims to protect PWIDs from AI-enabled scams, phishing and online impersonation while maintaining their privacy, independence and personal control.
 
 The application should allow users to seek assistance without automatically sharing their personal information.
 

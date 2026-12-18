@@ -1,4 +1,6 @@
-# UC-05: Scam Practice (Check with Me(ScamBuddy)app)
+# UC-05: Scam Practice (Check with Me)
+
+**Feature Owner:** GuanYi
 
 **Actor:** Person with intellectual disability (PWID)
 **Goal:** To allow users to practise identifying potential scams through fictional scam scenarios, make decisions on how they would respond, and receive simple feedback to help them recognise scams and learn safer responses.
@@ -81,7 +83,7 @@ Yes, show an exit confirmation
 Review the draft: resolve every [CHECK], replace anything the AI invented, then
 paste the approved prompt into the Figma Agents panel.
 
-Design a mobile app UI for **Check with Me (ScamBuddy)**, specifically for its **Scam Practice** feature.
+Design a mobile app UI for **Check with Me**, specifically for its **Scam Practice** feature.
 
 The app is designed for young adults and adults with Intellectual Disabilities (PWIDs). Its purpose is to help users recognise scams by practising with fictional scam messages and learning safer ways to respond.
 

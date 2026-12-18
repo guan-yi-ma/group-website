@@ -1,98 +1,124 @@
-# UC-02: Add a trusted supporter (Check With Me)
+# UC-02: Trusted Supporter Management (Check With Me)
 
-**Feature:** Trusted Supporter Management. Users can add, view, edit, and remove connections in their own Trusted Supporters list.
+**Feature Owner:** Nicholas Cheok
 
-**Actor:** A person with intellectual disability who uses Check With Me.
-**Goal:** Add someone the user already trusts to their Trusted Supporters list so the person is available for future help requests.
-**Preconditions:** The user is signed in to Check With Me. The supporter has completed sign-up, has a profile with a display name and username, and has shared their username with the user.
+**Actor:** A person with an intellectual disability (PWID). Supporters can include someone they trust, a volunteer, or a professional psychologist.
 
-**Main flow:**
-1. The user opens Trusted Supporters and selects Add a supporter.
-2. The user types the username their supporter shared into the Supporter’s username field, then selects Find supporter.
-3. The app shows the matching account's display name and username so the user can check that it belongs to the right person.
-4. The user selects Add supporter.
-5. The app returns the user to Trusted Supporters, shows the newly added person in the list, and confirms the addition.
+**Goal:** Manage a list of people the user trusts and can ask for help.
 
-**Alternative flows:**
-- 2a. Username not found. The app shows “We couldn't find that username. Check it and try again.” The user can edit the username and search again.
-- 2b. Username left blank. If the user selects Find supporter with an empty username field, the app shows “Enter your supporter’s username.” The user can enter the username and select Find supporter again.
-- 3a. Supporter already added. The app shows “This person is already in your Trusted Supporters list” and offers to return to the list.
-- 4a. User cancels. The app returns to the list without adding a supporter.
-
-**Postcondition:** The supporter appears on the user's Trusted Supporters list and becomes available in UC-03. Adding the connection keeps the user's checks private.
-
-## Related flows for Trusted Supporter Management
-
-The signed-in user starts each flow from their own Trusted Supporters list.
+**Preconditions:** The user is signed in. Adding requires an eligible supporter account and its shared username. Editing and removing require an existing connection.
 
 ### View trusted supporters
 
-1. The user opens Trusted Supporters.
-2. The app shows each linked supporter’s display name, username, and private label if the user has set one. If the list is empty, the app shows an empty state with an Add a supporter action.
+**Main flow:**
+1. The user opens **Trusted Supporters** from **Home** or the shared navigation.
+2. The app shows each supporter’s display name, username, and private label if set. The user can add, edit, or remove a connection.
 
-### Edit a trusted supporter connection
+**Alternative flow:**
+- 2a. The list is empty → show **Add a supporter**.
+- 2b. The list fails to load → show an error and offer **Try again**.
 
-The user can add, change, or clear an optional private label for each trusted supporter.
+**Postcondition:** The user can view their list and return to Home.
 
-1. The user selects Edit on an existing connection.
-2. The user adds, changes, or clears the private label and selects Save.
-3. The app shows the updated connection in Trusted Supporters. The supporter's account details stay the same.
+### Add a trusted supporter
 
-If the user cancels, the app returns to the list without saving the edit.
+**Main flow:**
+1. The user selects **Add a supporter**.
+2. The user types the shared username and selects **Find supporter**.
+3. The app shows the matching display name and username for verification.
+4. The user selects **Add supporter**. The app saves the connection, returns to the list, and shows “Supporter added.”
 
-### Remove a trusted supporter connection
+**Alternative flow:**
+- 2a. Username is blank, missing from the system, or belongs to an ineligible account → explain the issue and let the user type again.
+- 2b. Lookup fails → keep the username and offer **Try again**.
+- 3a. Supporter already added → keep one connection and offer a return to the list.
+- 4a. Save fails → keep the match visible and offer **Try again** or **Cancel**.
 
-1. The user selects Remove on an existing connection.
-2. The app identifies which supporter will be removed and asks the user to confirm.
-3. After confirmation, the app removes the connection from the list. The supporter is no longer available to select for future help requests.
+**Postcondition:** The supporter appears on the list and can be selected for a future help request.
 
-If the user cancels, the connection stays on the list.
+### Edit a private supporter label
 
-## Shared sign-up and profile setup
+**Main flow:**
+1. The user selects **Edit**. The app shows the supporter’s name and current label.
+2. The user chooses **Parents**, **Friend**, **Sibling**, **Spouse**, **Volunteer**, **Colleague**, or **Other (Custom)**. They can type a custom label or select **Clear label**.
+3. The user selects **Save** and returns to the updated list.
 
-1. A user or supporter opens **Sign up** and creates a Check With Me account.
-2. The app creates a profile with their display name and username. They can use the same account for [UC-01: Suspicious Message Check](usecase01_ZIHAO.md) and UC-02.
-3. If the account holder is a professional, they can add a professional label, such as “Psychologist,” and their professional credentials to their profile.
-4. The supporter shares their username with the user. The signed-in user can then type it into **Add a supporter** to find the supporter’s account.
+**Alternative flow:**
+- 1a. Details fail to load → offer **Try again** or return to the list.
+- 3a. Custom label is blank or spaces only → ask for a label or offer **Clear label**.
+- 3b. Save fails → keep the edit in the form for retry.
 
-## Figma prompts and AI refinement record
+**Postcondition:** Only the user sees their label. The supporter’s profile stays the same.
 
-### Shared instructions for each Figma prompt
+### Remove a trusted supporter
 
-> Create a clickable iPhone 18 wireframe for Check With Me **[CHECK: fidelity and colours]**. Design for people with intellectual disabilities using friendly labels, readable text, and large tap targets. Use fictional accounts. On the first prompt, create **UC-02 · Trusted Supporter Management (Nicholas)** in an empty area of the shared Figma page. Use that new section for each subsequent prompt. Keep prototype links within the section and treat existing team designs as read-only.
+**Main flow:**
+1. The user selects **Remove**. The app names the supporter and asks for confirmation.
+2. The user confirms removal and returns to the updated list.
 
-### Prompt 1 · Trusted Supporters
+**Alternative flow:**
+- 2a. Removal fails → explain the error and offer **Try again** or **Cancel**.
 
-> Show the **Trusted Supporters** heading, an **Add a supporter** button, and the list. Each row shows the supporter’s display name, username, optional private label, **Edit**, and **Remove**. Keep **Add a supporter** available in the empty state. After the user adds someone, show the updated list and “Supporter added” **[CHECK: wording]**.
+**Postcondition:** The supporter is removed from the list and future recipient choices.
 
-### Prompt 2 · Add a supporter
+For add, edit, or removal, **Cancel** returns to the list. Cancelling or a failed change preserves saved connections and labels.
 
-> Show **Supporter’s username**, **Find supporter**, and **Cancel**. Let the user type the username shown on the fictional supporter’s profile. On a match, show the display name and username together, followed by a separate **Add supporter** button. Adding returns to the updated list. Cancelling returns to the original list.
->
-> For a blank field, show “Enter your supporter’s username.” If there is no match, show “We couldn't find that username. Check it and try again.” In both cases, let the user type and retry. For a duplicate, show “This person is already in your Trusted Supporters list” and offer a way back to the list.
+### Shared setup and privacy
 
-### Prompt 3 · Edit private label
+Sign-up creates a profile with a display name and unique username. If the username is taken, ask for another. Supporter profiles can show **Volunteer** or **Psychologist**, with professional credentials where applicable. The supporter shares their username with the user.
 
-> Show the supporter’s name and an optional **Private label** field. Let the user add, change, or clear the label. **Save** returns to the updated list. **Cancel** returns without saving.
+The integrated prototype shares **Home** and navigation with **Suspicious Message Check** and **Help Request and Consent**. Linking keeps messages, past checks, and personal information private. Supporters receive only what the user explicitly approves and sends.
 
-### Prompt 4 · Remove supporter
+**Prototype scope:** Figma simulates sign-up, username lookup, and list changes with fictional data. Real accounts, eligibility checks, and saved changes are proposed application functionality.
 
-> Show the supporter’s name and ask the user to confirm removal. **Remove supporter** returns to the list with the connection removed. **Cancel** returns with the connection still in the list.
+## Figma AI prompts
 
-### Shared setup prompt · Sign up
+### Shared design specification (SCUBA)
 
-> Create a **Sign up** screen for a new user or supporter. Include fields for a display name and username and a **Create account** action **[CHECK: form labels and sign-up fields]**. Creating the account opens the generated profile.
+Use this specification with each individual screen prompt.
 
-### Shared setup prompt · Profile
+- **Screen.** Create a clickable mobile wireframe for **Check With Me**. Use iPhone 18 Pro as the design reference and **402 × 874 px** as the portrait Figma frame size. Use rounded screen corners, an iOS-style status bar and home indicator, and a consistent Check With Me header.
+- **Constraints.** Keep the existing integrated navigation for **Home**, **Chat**, **Support**, **Ask**, **Reply**, and **Practice**. Keep bottom navigation fixed where it appears and allow content to scroll where needed. Start standalone **Usecase02** at **Trusted Supporters**. Provide clear return, cancellation, and recovery paths. Use fictional profiles and consistent sample usernames.
+- **User.** Design for persons with intellectual disabilities (PWIDs). Use simple English, short instructions, readable text, large tap targets, high contrast, and familiar icons with clear text labels. Give content enough space to avoid overlap and clutter.
+- **Business.** Check With Me helps users respond to suspicious messages. UC-02 lets users manage trusted supporters they may ask for help later.
+- **Aesthetic.** Use the existing low-fidelity grayscale style with white backgrounds, black primary buttons, light-grey cards, and rounded buttons, inputs, and containers. Use Inter with bold 28–30 px headings and 17–19 px body text and button labels. Make primary buttons approximately 54–56 px high and keep spacing and alignment consistent.
 
-> Show the account holder’s display name and username so the supporter can tell the user their username. Include professional label and credential fields for account holders who are professionals **[CHECK: fields and visibility]**. Keep the professional label distinct from the private label the signed-in user sets in Trusted Supporters.
+### Individual screen prompts
 
-### AI collaboration record
+**Trusted Supporters**
 
-The use of ChatGPT to draft Figma prompts from UC-02. The first version covered viewing the Trusted Supporters list, searching by username, and adding a supporter.
+> Show the heading, **Add a supporter**, then rows with each supporter’s display name, username, private label if set, **Edit**, and **Remove**. Include empty, load error, and add-success states.
 
-- **Feature coverage.** I added prompts for editing a private label and confirming removal so the prototype covers all four actions in UC-02.
-- **Username lookup.** I added feedback for a blank username, a username with no match, and a supporter who is already on the list so users know what to do next.
-- **Four management screens.** I made the account match a state of the search screen and the add confirmation a state of the list.
-- **Teacher feedback.** I added **Sign up** and **Profile** prompts to show how a supporter gets the account and username used in UC-02. The profile includes a professional label and credentials where applicable. I also updated **Add a supporter** so the user types the username shown on the supporter’s profile.
+**Add a supporter**
 
+> Show the typed username field, **Find supporter**, and **Cancel**. Show the matching name and username before **Add supporter**. Include the blank, no-match, ineligible, duplicate, and retry states from the use case.
+
+**Edit private label**
+
+> Show the supporter’s name, current label, presets, and a field when **Other (Custom)** is selected. Leave room for instructions and error text. Include **Clear label**, **Save**, and **Cancel**. Show an invalid-label state and a retry path for load or save errors.
+
+**Remove supporter**
+
+> Name the supporter and show **Remove supporter** and **Cancel**. Confirming returns to the updated list. Cancelling or a failed removal preserves the connection. Offer **Try again** if removal fails.
+
+**Sign up**
+
+> Show display name and username fields, then **Create account**. Show the taken-username error and open **Profile** after a successful sign-up.
+
+**Profile**
+
+> Show the display name, username, role, and sample professional credentials where applicable. Use the same sample username on **Add a supporter**.
+
+## AI collaboration
+
+**AI tool used:** ChatGPT helped draft and refine the use-case flows and Figma AI prompts.
+
+| Initial AI Output | Issue Identified | Student Refinement |
+| --- | --- | --- |
+| Existing accounts and a lookup screen | Username source and typed entry were unclear | Added sign-up, profiles, and typed lookup after lecturer feedback |
+| Free-text label | Common labels required typing | Added presets, a custom field, and **Clear label** |
+| Separate match and success screens | Added screens for short states | Kept the match in lookup and success on the list |
+| Custom private label field | Text overlapped in the custom-label layout | Revised the layout so the text stays readable |
+| Return links within UC-02 | The route back to shared Home needed to be clearer | Improved the shared Home navigation after lecturer feedback |
+
+**Document self-check:** Compared the prompts with the numbered flows for typed lookup, list changes, cancellation, and return to Home.

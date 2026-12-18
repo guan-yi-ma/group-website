@@ -1,4 +1,6 @@
-# UC-01: Suspicious Message check (Check with Me(ScamBuddy)app)
+# UC-01: Suspicious Message check (Check with Me)
+
+**Feature Owner:** ZiHao
 
 **Actor:** Person with intellectual disability (PWID)
 **Supporting Actor:** Supporter
@@ -74,7 +76,7 @@ Answer the gaps yourself, using your brief and research.
 > Constraints: [accessibility, platform, layout rules].
 > Style: [grayscale, placeholder images, label tone].
 
-Create a [CHECK: fidelity] [CHECK: device] wireframe of the supporter chat screen for Check with Me (ScamBuddy), an app by [CHECK: company].
+Create a [CHECK: fidelity] [CHECK: device] wireframe of the supporter chat screen for Check with Me, an app by [CHECK: company].
 
 The target user is a person with an intellectual disability [CHECK: age], who has encountered a message they are unsure about and wants help from a trusted supporter.
 
