@@ -121,4 +121,4 @@ Use this specification with each individual screen prompt.
 | Custom private label field | Text overlapped in the custom-label layout | Revised the layout so the text stays readable |
 | Return links within UC-02 | The route back to shared Home needed to be clearer | Improved the shared Home navigation after lecturer feedback |
 
-**Document self-check:** Compared the prompts with the numbered flows for typed lookup, list changes, cancellation, and return to Home.
+**Self-check:** Have reviewed the Figma prompts to ensure they matched the use case flows and covered the required features.
