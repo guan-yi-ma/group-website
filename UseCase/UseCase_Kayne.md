@@ -2,28 +2,34 @@
 
 **Feature Owner:** Kayne
 
-UC: Supporter Review and Reply (Check With Me app)
-Actor: Chosen trusted supporter
-Goal: Review only the summary the user approved and reply in the same support case
-Preconditions: The user has selected this supporter, reviewed the sharing preview, confirmed consent, and sent a help request
+**Actor:** Chosen trusted supporter
 
-**Main flow:**
-1.The supporter opens the new help request
-2.The system shows the user's approved summary in the support conversation
-3.The supporter reviews the summary without seeing unrelated checks or chat history
-4.The supporter writes a clear and reassuring reply
-5.The supporter selects "Send reply"
-6.The system adds the reply to the same support case
-7.The user sees the supporter's reply in the same conversation
+**Goal:** Review only user-approved information and reply in the same support case.
 
-**Alternative flow:**
-2a. The user did not approve the original suspicious message → system shows only the approved short summary
-2b. The user approved the original suspicious message → system shows the summary and that approved message
-3a. The supporter tries to open a case that was not shared with them → system denies access
-4a. The reply is empty → system keeps "Send reply" unavailable
-6a. The reply cannot be sent → system keeps the written reply and shows "Your reply was not sent. Try again."
-7a. The user sends a simple message such as "Thank you" → supporter can reply naturally in the same conversation
+## Preconditions
+- The user selected a trusted supporter.
+- The user approved the sharing preview and confirmed consent.
+- The user sent a help request.
 
-**Postcondition:** The supporter's reply is saved in the same support case and is visible only to the user and the chosen supporter
-Review the draft: resolve every [CHECK], replace anything the AI invented, then
-paste the approved prompt into the Figma Agents panel.
+## Main Flow
+1. The supporter opens the Reply Inbox and sees unread messages and new help requests.
+2. The supporter selects a new help request.
+3. The system displays the approved summary and any suspicious message the user approved sharing.
+4. The supporter reviews the information and selects "Open Conversation".
+5. The supporter writes a clear and reassuring reply.
+6. The supporter selects "Send Reply".
+7. The system displays "Sending reply..." and prevents duplicate submissions.
+8. The system saves the reply and displays "Reply Sent".
+9. The user receives the reply in the same conversation.
+
+## Alternative Flow
+- **3a.** Original suspicious message not approved → Only the approved summary is shown.
+- **3b.** Unauthorised access → The system displays "Access Denied".
+- **5a.** Empty reply → "Send Reply" remains disabled.
+- **7a.** Reply fails → The written reply is preserved with a retry option.
+- **9a.** User sends a follow-up message → The supporter can continue replying in the same conversation.
+
+## Postconditions
+- The reply is saved in the original support case.
+- Only the user and chosen supporter can access the conversation.
+- Unrelated checks and private chat history remain hidden.
