@@ -1,6 +1,6 @@
 # UC-02: Trusted Supporter Management (Check With Me)
 
-**Feature Owner:** Nicholas Cheok
+**Feature Owner:** Nicholas
 
 **Actor:** A person with an intellectual disability (PWID). Supporters can include someone they trust, a volunteer, or a professional psychologist.
 
