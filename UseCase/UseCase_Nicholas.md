@@ -111,7 +111,7 @@ Use this specification with each individual screen prompt.
 
 ## AI collaboration
 
-**AI tool used:** ChatGPT helped draft and refine the use-case flows and Figma AI prompts.
+**AI tool used:** ChatGPT assisted in drafting Figma AI prompts and reviewing the use case for alignment with the assessment rubrics.
 
 | Initial AI Output | Issue Identified | Student Refinement |
 | --- | --- | --- |
